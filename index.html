@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Easy Beauty - Gestão Completa</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-global: #F9F9F9;
+            --bg-card: #FFFFFF;
+            --text-dark: #333333;
+            --text-muted: #8E8E93;
+            --gold-accent: #CE9E2D;
+            --border-light: #E5E5EA;
+            --danger-red: #FF3B30;
+            --green-success: #34C759;
+            --holiday-bg: #FFF9E6;
+            --holiday-text: #B27B00;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-global);
+            color: var(--text-dark);
+            padding-bottom: 40px;
+        }
+
+        header {
+            text-align: center;
+            padding: 30px 20px 15px 20px;
+            background-color: var(--bg-card);
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        header h1 {
+            font-size: 1.7rem;
+            font-weight: 300;
+            letter-spacing: 4px;
+            color: #222;
+            text-transform: uppercase;
+        }
+
+        header p {
+            color: var(--gold-accent);
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-top: 5px;
+        }
+
+        .main-container {
+            max-width: 480px;
+            margin: 0 auto;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .app-card {
+            background-color: var(--bg-card);
+            border-radius: 20px;
+            padding: 24px 20px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03);
+            border: 1px solid rgba(0,0,0,0.015);
+        }
+
+        .card-title {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+            margin-bottom: 16px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .card-title-left {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .toggle-visibility {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            cursor: pointer;
+            padding: 4px;
+        }
+
+        .faturamento-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 16px;
+            border-bottom: 1px dashed var(--border-light);
+            padding-bottom: 16px;
+        }
+
+        .fat-box {
+            padding: 10px;
+        }
+
+        .fat-label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            font-weight: 700;
+        }
+
+        .fat-value {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: var(--green-success);
+            margin-top: 4px;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 14px 16px;
+            font-size: 1rem;
+            border-radius: 12px;
+            border: 1px solid #E5E5EA;
+            background-color: #FFFFFF;
+            color: var(--text-dark);
+            outline: none;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: var(--gold-accent);
+        }
+
+        .input-row {
+            display: flex;
+            gap: 12px;
+        }
+
+        .btn-full {
+            background-color: var(--gold-accent);
+            color: #FFFFFF;
+            border: none;
+            width: 100%;
+            padding: 16px;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 12px;
+            text-transform: uppercase;
+            cursor: pointer;
+        }
+
+        .btn-status-agenda {
+            padding: 6px 12px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            border-radius: 20px;
+            border: none;
+            cursor: pointer;
+            text-transform: uppercase;
+        }
+
+        .status-aberta { background-color: #E6F9EC; color: var(--green-success); }
+        .status-fechada { background-color: #FEECEB; color: var(--danger-red); }
+
+        .holiday-banner {
+            background-color: var(--holiday-bg);
+            color: var(--holiday-text);
+            padding: 12px;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            display: none;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .agenda-paper {
+            background-color: #FFFFFF;
+            border-radius: 20px;
+            padding: 20px 0;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03);
+            border: 1px solid rgba(0,0,0,0.015);
+        }
+
+        .agenda-timeline {
+            display: flex;
+            flex-direction: column;
+            margin-top: 10px;
+        }
+
+        .time-line-row {
+            display: flex;
+            padding: 14px 20px;
+            border-bottom: 1px solid #F2F2F7;
+            align-items: flex-start;
+            position: relative;
+        }
+
+        .time-line-row.clickable {
+            cursor: pointer;
+        }
+
+        .line-time {
+            width: 60px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--text-dark);
+            padding-top: 2px;
+        }
+
+        .line-content {
+            flex-grow: 1;
+            font-size: 0.95rem;
+            color: #C7C7CC;
+        }
+
+        .time-line-row.filled-agendado {
+            background-color: #FFFDF6;
+        }
+        .time-line-row.filled-agendado .line-content {
+            color: var(--text-dark);
+        }
+
+        .time-line-row.filled-finalizado {
+            background-color: #F7FCF8;
+        }
+
+        .client-name-text {
+            font-weight: 700;
+            color: #222;
+        }
+
+        .service-title-text {
+            font-weight: 400;
+            color: var(--text-dark);
+        }
+
+        .badge-status {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            font-weight: bold;
+            padding: 2px 6px;
+            border-radius: 4px;
+            margin-left: 6px;
+            display: inline-block;
+            vertical-align: middle;
+        }
+        .badge-agendado { background-color: #FFF3CD; color: #856404; }
+        .badge-finalizado { background-color: #D4EDDA; color: #155724; }
+
+        .line-details {
+            margin-top: 6px;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .line-actions {
+            display: flex;
+            gap: 16px;
+            margin-top: 8px;
+        }
+
+        .action-link {
+            background: none;
+            border: none;
+            font-size: 0.75rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            cursor: pointer;
+            padding: 2px 0;
+        }
+        .action-link.finish { color: var(--green-success); }
+        .action-link.edit { color: var(--gold-accent); }
+        .action-link.delete { color: var(--danger-red); }
+
+        .badge-pagamento {
+            display: inline-block;
+            padding: 1px 5px;
+            border-radius: 4px;
+            background-color: #E5E5EA;
+            color: var(--text-dark);
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .scheduling-area {
+            display: none;
+            border: 2px solid var(--gold-accent);
+            background-color: #FFFDF9;
+        }
+
+        .history-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+            font-size: 0.85rem;
+        }
+        .history-table th, .history-table td {
+            text-align: left;
+            padding: 8px;
+            border-bottom: 1px solid var(--border-light);
+        }
+        .history-table th {
+            color: var(--text-muted);
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.7rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>EasyBeauty</h1>
+        <p>Fluxo de Caixa & Agendas</p>
+    </header>
+
+    <div class="main-container">
+
+        <section class="app-card">
+            <div class="card-title">
+                <div class="card-title-left">Resultado (<span id="label-mes-atual">Mês</span>)</div>
+                <button class="toggle-visibility" onclick="toggleBalance()"><i class="fa-regular fa-eye" id="eye-icon"></i></button>
+            </div>
+            
+            <div class="faturamento-grid">
+                <div class="fat-box">
+                    <div class="fat-label">(+) Faturamento Diário</div>
+                    <div class="fat-value" id="fat-diario">R$ 0,00</div>
+                </div>
+                <div class="fat-box" style="border-left: 1px solid var(--border-light);">
+                    <div class="fat-label">(+) Caixa Líquido Mensal</div>
+                    <div class="fat-value" id="fat-mensal">R$ 0,00</div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <div class="card-title" style="margin-bottom: 5px;"><div class="card-title-left">Contas Pagas</div></div>
+                <div class="input-row">
+                    <select id="expense-category">
+                        <option value="Aluguel">Aluguel</option>
+                        <option value="Combustível">Combustível</option>
+                        <option value="Taxa de Manutenção">Taxa de Manutenção</option>
+                        <option value="Produtos">Produtos/Cosméticos</option>
+                        <option value="Luz">Luz</option>
+                        <option value="Água">Água</option>
+                        <option value="Outros">Outros</option>
+                    </select>
+                    <input type="number" id="expense-value" step="0.01" placeholder="R$ 0.00" style="width: 120px;">
+                    <button class="btn-full" onclick="addExpense()" style="width: auto; padding: 14px 18px; margin: 0;">Lançar</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="app-card">
+            <div class="card-title">
+                <div class="card-title-left"><i class="fa-solid fa-chart-line"></i> Histórico de Meses Anteriores</div>
+                <button class="toggle-visibility" onclick="toggleHistoryBalance()"><i class="fa-regular fa-eye" id="history-eye-icon"></i></button>
+            </div>
+            <table class="history-table">
+                <thead>
+                    <tr>
+                        <th>Mês/Ano</th>
+                        <th>Ganhos</th>
+                        <th>Despesas</th>
+                        <th>Saldo Final</th>
+                    </tr>
+                </thead>
+                <tbody id="history-rows">
+                    </tbody>
+            </table>
+        </section>
+
+        <section class="app-card">
+            <div class="card-title"><div class="card-title-left"><i class="fa-solid fa-sliders"></i> Serviços & Preços Sugeridos</div></div>
+            <div class="form-group">
+                <label>Nome do Serviço</label>
+                <input type="text" id="service-name" placeholder="Ex: Progressiva Premium">
+            </div>
+            <div class="form-group">
+                <label>Preço Sugerido (R$)</label>
+                <input type="number" id="service-price" placeholder="150.00">
+            </div>
+            <button class="btn-full" onclick="saveServiceDef()">Cadastrar Serviço</button>
+        </section>
+
+        <section class="app-card scheduling-area" id="scheduling-block">
+            <div class="card-title">
+                <div class="card-title-left"><i class="fa-regular fa-clock"></i> Detalhes do Horário: <span id="target-time-label">00:00</span></div>
+                <button onclick="closeScheduling()" style="background:none; border:none; color:var(--danger-red); font-weight:bold; cursor:pointer;">Fechar</button>
+            </div>
+
+            <div class="form-group">
+                <label>Nome da Cliente</label>
+                <input type="text" id="input-client-name" placeholder="Digite o nome da cliente">
+            </div>
+
+            <div class="form-group">
+                <label>Selecione o Serviço</label>
+                <select id="input-service-select" onchange="applySuggestedPrice()">
+                    </select>
+            </div>
+
+            <div class="form-group">
+                <label>Preço Sugerido (R$)</label>
+                <input type="text" id="input-suggested-price" disabled style="background-color: #F2F2F7; color: var(--text-muted);">
+            </div>
+
+            <div class="form-group">
+                <label>Valor Real Cobrado/Recebido (R$)</label>
+                <input type="number" id="input-charged-price" placeholder="0.00">
+            </div>
+
+            <div class="form-group">
+                <label>Forma de Pagamento</label>
+                <select id="input-payment-method">
+                    <option value="Dinheiro">Dinheiro</option>
+                    <option value="Pix">Pix</option>
+                    <option value="Débito">Cartão de Débito</option>
+                    <option value="Crédito">Cartão de Crédito</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Observações sobre o Tratamento</label>
+                <textarea id="input-notes" rows="2" placeholder="Ex: Cabelo sensível..."></textarea>
+            </div>
+
+            <button class="btn-full" id="btn-save-appointment" onclick="confirmAppointment()">Agendar Horário</button>
+        </section>
+
+        <section class="agenda-paper">
+            <div class="card-title" style="padding: 0 20px;">
+                <div class="card-title-left"><i class="fa-regular fa-calendar-days"></i> Agenda</div>
+                <button id="btn-toggle-agenda" class="btn-status-agenda status-aberta" onclick="toggleAgendaStatus()">Agenda Aberta</button>
+            </div>
+
+            <div class="form-group" style="padding: 0 20px; margin-bottom: 10px;">
+                <input type="date" id="agenda-date" onchange="onDateChange()">
+            </div>
+
+            <div class="holiday-banner" id="holiday-alert" style="margin: 0 20px 10px 20px;">
+                <i class="fa-solid fa-flag"></i> <span id="holiday-name">Feriado Nacional</span>
+            </div>
+
+            <div class="agenda-timeline" id="timeline-slots">
+                </div>
+        </section>
+
+    </div>
+
+    <script>
+        let agendaAberta = true;
+        let showBalance = true;
+        let showHistoryBalance = true; 
+        let activeTimeSlot = null; 
+        
+        let faturamentoDiario = 0.00;
+        let faturamentoMensalAcumulado = 0.00;
+
+        // Tenta carregar dados salvos ou usa os valores padrão
+        let servicosCadastrados = JSON.parse(localStorage.getItem('eb_servicos')) || [
+            { nome: "Corte & Escova", preco: 120.00 },
+            { nome: "Manicure & Pedicure", preco: 65.00 },
+            { nome: "Design de Sobrancelha", preco: 45.00 }
+        ];
+
+        let appointmentsData = JSON.parse(localStorage.getItem('eb_agendamentos')) || {}; 
+        let despesasPorMes = JSON.parse(localStorage.getItem('eb_despesas')) || {}; 
+
+        const feriadosBrasil = {
+            "01/01": "Ano Novo",
+            "21/04": "Tiradentes",
+            "01/05": "Dia do Trabalho",
+            "07/09": "Independência do Brasil",
+            "12/10": "Nossa Senhora Aparecida",
+            "02/11": "Finados",
+            "15/11": "Proclamação da República",
+            "20/11": "Consciência Negra",
+            "25/12": "Natal"
+        };
+
+        const nomesMeses = ["Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho", "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro"];
+
+        window.onload = function() {
+            const hoje = new Date();
+            const yyyy = hoje.getFullYear();
+            const mm = String(hoje.getMonth() + 1).padStart(2, '0');
+            const dd = String(hoje.getDate()).padStart(2, '0');
+            document.getElementById('agenda-date').value = `${yyyy}-${mm}-${dd}`;
+
+            populateServicesDropdown();
+            onDateChange();
+        };
+
+        function saveToLocalStorage() {
+            localStorage.setItem('eb_servicos', JSON.stringify(servicosCadastrados));
+            localStorage.setItem('eb_agendamentos', JSON.stringify(appointmentsData));
+            localStorage.setItem('eb_despesas', JSON.stringify(despesasPorMes));
+        }
+
+        function toggleBalance() {
+            showBalance = !showBalance;
+            const eyeIcon = document.getElementById('eye-icon');
+            eyeIcon.className = showBalance ? "fa-regular fa-eye" : "fa-regular fa-eye-slash";
+            updateFinanceUI();
+            renderTimeline(); 
+        }
+
+        function toggleHistoryBalance() {
+            showHistoryBalance = !showHistoryBalance;
+            const historyEyeIcon = document.getElementById('history-eye-icon');
+            historyEyeIcon.className = showHistoryBalance ? "fa-regular fa-eye" : "fa-regular fa-eye-slash";
+            calculateRevenue(); 
+        }
+
+        function toggleAgendaStatus() {
+            agendaAberta = !agendaAberta;
+            const btn = document.getElementById('btn-toggle-agenda');
+            btn.innerText = agendaAberta ? "Agenda Aberta" : "Agenda Fechada";
+            btn.className = agendaAberta ? "btn-status-agenda status-aberta" : "btn-status-agenda status-fechada";
+            renderTimeline();
+        }
+
+        function saveServiceDef() {
+            const name = document.getElementById('service-name').value;
+            const price = parseFloat(document.getElementById('service-price').value);
+            if(!name || isNaN(price)) return;
+
+            servicosCadastrados.push({ nome: name, preco: price });
+            populateServicesDropdown();
+            saveToLocalStorage(); // Salva novo serviço
+            document.getElementById('service-name').value = '';
+            document.getElementById('service-price').value = '';
+        }
+
+        function populateServicesDropdown() {
+            const select = document.getElementById('input-service-select');
+            select.innerHTML = '<option value="" disabled selected>Escolha o atendimento...</option>';
+            servicosCadastrados.forEach(s => {
+                select.innerHTML += `<option value="${s.nome}">${s.nome}</option>`;
+            });
+        }
+
+        function applySuggestedPrice() {
+            const selectedName = document.getElementById('input-service-select').value;
+            const serv = servicosCadastrados.find(s => s.nome === selectedName);
+            if(serv) {
+                document.getElementById('input-suggested-price').value = `R$ ${serv.preco.toFixed(2)}`;
+                document.getElementById('input-charged-price').value = serv.preco;
+            }
+        }
+
+        function onDateChange() {
+            const dateVal = document.getElementById('agenda-date').value;
+            if(!dateVal) return;
+
+            const parts = dateVal.split('-'); 
+            const ddMm = `${parts[2]}/${parts[1]}`;
+            const banner = document.getElementById('holiday-alert');
+            
+            if(feriadosBrasil[ddMm]) {
+                document.getElementById('holiday-name').innerText = `Feriado Nacional: ${feriadosBrasil[ddMm]}`;
+                banner.style.display = "flex";
+            } else {
+                banner.style.display = "none";
+            }
+
+            const mesIndex = parseInt(parts[1]) - 1;
+            document.getElementById('label-mes-atual').innerText = `${nomesMeses[mesIndex]}/${parts[0]}`;
+
+            closeScheduling();
+            renderTimeline();
+            calculateRevenue();
+        }
+
+        function renderTimeline() {
+            const container = document.getElementById('timeline-slots');
+            container.innerHTML = '';
+
+            if(!agendaAberta) {
+                container.innerHTML = `<div style="text-align:center; padding:30px; color:var(--danger-red); font-weight:600; font-style:italic;">A agenda para este dia está fechada.</div>`;
+                return;
+            }
+
+            const targetDate = document.getElementById('agenda-date').value;
+            const dayRecords = appointmentsData[targetDate] || {};
+
+            const slots = [
+                "07:00", "07:30", "08:00", "08:30", "09:00", "09:30", "10:00", "10:30", 
+                "11:00", "11:30", "12:00", "12:30", "13:00", "13:30", "14:00", "14:30", 
+                "15:00", "15:30", "16:00", "16:30", "17:00", "17:30", "18:00", "18:30", 
+                "19:00", "19:30", "20:00"
+            ];
+
+            slots.forEach(time => {
+                const row = document.createElement('div');
+                const app = dayRecords[time];
+
+                if(app) {
+                    row.className = `time-line-row filled-${app.status}`;
+                    let labelBadge = app.status === 'finalizado' ? 'Finalizado' : 'Agendado';
+                    let classBadge = app.status === 'finalizado' ? 'badge-finalizado' : 'badge-agendado';
+                    let valorExibido = showBalance ? `R$ ${app.price.toFixed(2)}` : '••••';
+
+                    row.innerHTML = `
+                        <div class="line-time">${time}</div>
+                        <div class="line-content">
+                            <div>
+                                <span class="client-name-text">${app.clientName || 'Cliente sem nome'}</span> - 
+                                <span class="service-title-text">${app.service}</span>
+                                <span class="badge-status ${classBadge}">${labelBadge}</span>
+                            </div>
+                            <div class="line-details">
+                                <strong>Valor:</strong> ${valorExibido} &middot; <span class="badge-pagamento">${app.payMethod}</span>
+                                ${app.notes ? `<div style="margin-top:3px; font-style:italic; color:#666;"><i class="fa-regular fa-comment"></i> Obs: ${app.notes}</div>` : ''}
+                            </div>
+                            <div class="line-actions">
+                                ${app.status === 'agendado' ? `
+                                    <button class="action-link finish" onclick="finishAppointment('${time}')">
+                                        <i class="fa-solid fa-check"></i> Finalizar
+                                    </button>
+                                    <button class="action-link edit" onclick="editAppointment('${time}')">
+                                        <i class="fa-regular fa-pen-to-square"></i> Editar
+                                    </button>
+                                ` : ''}
+                                <button class="action-link delete" onclick="deleteAppointment('${time}')">
+                                    <i class="fa-regular fa-trash-can"></i> Desmarcar
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                } else {
+                    row.className = "time-line-row clickable";
+                    row.setAttribute('onclick', `openScheduling('${time}')`);
+                    row.innerHTML = `
+                        <div class="line-time">${time}</div>
+                        <div class="line-content">---------------------------------------------------</div>
+                    `;
+                }
+                container.appendChild(row);
+            });
+        }
+
+        function openScheduling(time) {
+            activeTimeSlot = time;
+            document.getElementById('target-time-label').innerText = time;
+            document.getElementById('btn-save-appointment').innerText = "Agendar Horário";
+            document.getElementById('scheduling-block').style.display = "block";
+            window.scrollTo({ top: document.getElementById('scheduling-block').offsetTop - 20, behavior: 'smooth' });
+        }
+
+        function editAppointment(time) {
+            const targetDate = document.getElementById('agenda-date').value;
+            const app = appointmentsData[targetDate][time];
+            if(!app) return;
+
+            activeTimeSlot = time;
+            document.getElementById('target-time-label').innerText = time;
+            document.getElementById('input-client-name').value = app.clientName || '';
+            document.getElementById('input-service-select').value = app.service;
+            document.getElementById('input-charged-price').value = app.price;
+            document.getElementById('input-payment-method').value = app.payMethod;
+            document.getElementById('input-notes').value = app.notes || '';
+            
+            document.getElementById('btn-save-appointment').innerText = "Atualizar Agendamento";
+            document.getElementById('scheduling-block').style.display = "block";
+            window.scrollTo({ top: document.getElementById('scheduling-block').offsetTop - 20, behavior: 'smooth' });
+        }
+
+        function closeScheduling() {
+            document.getElementById('scheduling-block').style.display = "none";
+            document.getElementById('input-client-name').value = "";
+            document.getElementById('input-service-select').value = "";
+            document.getElementById('input-suggested-price').value = "";
+            document.getElementById('input-charged-price').value = "";
+            document.getElementById('input-notes').value = "";
+            activeTimeSlot = null;
+        }
+
+        function confirmAppointment() {
+            const clientName = document.getElementById('input-client-name').value;
+            const service = document.getElementById('input-service-select').value;
+            const price = parseFloat(document.getElementById('input-charged-price').value);
+            const payMethod = document.getElementById('input-payment-method').value;
+            const notes = document.getElementById('input-notes').value;
+            const targetDate = document.getElementById('agenda-date').value;
+
+            if(!clientName) {
+                alert("Por favor, preencha o nome da cliente.");
+                return;
+            }
+            if(!service || isNaN(price)) {
+                alert("Por favor, selecione o serviço e confira o valor.");
+                return;
+            }
+
+            if(!appointmentsData[targetDate]) {
+                appointmentsData[targetDate] = {};
+            }
+
+            let currentStatus = 'agendado';
+            if(appointmentsData[targetDate][activeTimeSlot]) {
+                currentStatus = appointmentsData[targetDate][activeTimeSlot].status;
+            }
+
+            appointmentsData[targetDate][activeTimeSlot] = {
+                clientName: clientName,
+                service: service,
+                price: price,
+                payMethod: payMethod,
+                notes: notes,
+                status: currentStatus
+            };
+
+            closeScheduling();
+            saveToLocalStorage(); // Salva o novo agendamento
+            renderTimeline();
+            calculateRevenue();
+        }
+
+        function finishAppointment(time) {
+            const targetDate = document.getElementById('agenda-date').value;
+            if(appointmentsData[targetDate] && appointmentsData[targetDate][time]) {
+                appointmentsData[targetDate][time].status = 'finalizado';
+                saveToLocalStorage(); // Salva a mudança de status
+                renderTimeline();
+                calculateRevenue();
+            }
+        }
+
+        function deleteAppointment(time) {
+            if(confirm("Deseja desmarcar esse horário?")) {
+                const targetDate = document.getElementById('agenda-date').value;
+                if(appointmentsData[targetDate] && appointmentsData[targetDate][time]) {
+                    delete appointmentsData[targetDate][time];
+                    saveToLocalStorage(); // Salva a remoção
+                    renderTimeline();
+                    calculateRevenue();
+                }
+            }
+        }
+
+        function calculateRevenue() {
+            const targetDate = document.getElementById('agenda-date').value;
+            if(!targetDate) return;
+
+            const currentParts = targetDate.split('-');
+            const currentYearMonth = `${currentParts[0]}-${currentParts[1]}`;
+
+            const dayRecords = appointmentsData[targetDate] || {};
+            let sumDia = 0;
+            Object.values(dayRecords).forEach(record => {
+                if(record.status === 'finalizado') {
+                    sumDia += record.price;
+                }
+            });
+            faturamentoDiario = sumDia;
+
+            let ganhosPorMes = {};
+            Object.keys(appointmentsData).forEach(dateStr => {
+                const parts = dateStr.split('-');
+                const ym = `${parts[0]}-${parts[1]}`;
+                
+                if(!ganhosPorMes[ym]) ganhosPorMes[ym] = 0;
+
+                Object.values(appointmentsData[dateStr]).forEach(record => {
+                    if(record.status === 'finalizado') {
+                        ganhosPorMes[ym] += record.price;
+                    }
+                });
+            });
+
+            const brutoMensalAtual = ganhosPorMes[currentYearMonth] || 0;
+            const despesasMensalAtual = despesasPorMes[currentYearMonth] || 0;
+            faturamentoMensalAcumulado = brutoMensalAtual - despesasMensalAtual;
+
+            updateFinanceUI();
+            renderHistoryTable(ganhosPorMes);
+        }
+
+        function updateFinanceUI() {
+            const boxDiario = document.getElementById('fat-diario');
+            const boxMensal = document.getElementById('fat-mensal');
+
+            if (showBalance) {
+                boxDiario.innerText = `R$ ${faturamentoDiario.toFixed(2)}`;
+                boxMensal.innerText = `R$ ${faturamentoMensalAcumulado.toFixed(2)}`;
+                boxDiario.style.color = "var(--green-success)";
+                boxMensal.style.color = faturamentoMensalAcumulado >= 0 ? "var(--green-success)" : "var(--danger-red)";
+            } else {
+                boxDiario.innerText = "••••••";
+                boxMensal.innerText = "••••••";
+                boxDiario.style.color = "var(--text-muted)";
+                boxMensal.style.color = "var(--text-muted)";
+            }
+        }
+
+        function renderHistoryTable(ganhosPorMes) {
+            const tbody = document.getElementById('history-rows');
+            tbody.innerHTML = '';
+
+            let todosMeses = new Set([...Object.keys(ganhosPorMes), ...Object.keys(despesasPorMes)]);
+            let listaOrdenada = Array.from(todosMeses).sort().reverse();
+
+            if(listaOrdenada.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="4" style="color:var(--text-muted); text-align:center; font-style:italic;">Nenhum mês fechado ainda.</td></tr>`;
+                return;
+            }
+
+            listaOrdenada.forEach(ym => {
+                const parts = ym.split('-');
+                const nomeMesLabel = `${nomesMeses[parseInt(parts[1]) - 1]}/${parts[0]}`;
+                
+                const ganho = ganhosPorMes[ym] || 0;
+                const despesa = despesasPorMes[ym] || 0;
+                const saldo = ganho - despesa;
+
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td style="font-weight:600;">${nomeMesLabel}</td>
+                    <td style="color:var(--green-success);">${showHistoryBalance ? `R$ ${ganho.toFixed(2)}` : '••••'}</td>
+                    <td style="color:var(--danger-red);">${showHistoryBalance ? `R$ ${despesa.toFixed(2)}` : '••••'}</td>
+                    <td style="font-weight:bold; color: ${saldo >= 0 ? 'var(--green-success)' : 'var(--danger-red)'};">
+                        ${showHistoryBalance ? `R$ ${saldo.toFixed(2)}` : '••••'}
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        function addExpense() {
+            const val = parseFloat(document.getElementById('expense-value').value);
+            if(isNaN(val) || val <= 0) return;
+            
+            const targetDate = document.getElementById('agenda-date').value;
+            if(!targetDate) return;
+
+            const parts = targetDate.split('-');
+            const currentYearMonth = `${parts[0]}-${parts[1]}`;
+
+            if(!despesasPorMes[currentYearMonth]) {
+                despesasPorMes[currentYearMonth] = 0;
+            }
+            despesasPorMes[currentYearMonth] += val;
+
+            document.getElementById('expense-value').value = '';
+            saveToLocalStorage(); // Salva a nova despesa
+            calculateRevenue();
+            alert("Despesa registrada no mês atual!");
+        }
+    </script>
+</body>
+</html>
